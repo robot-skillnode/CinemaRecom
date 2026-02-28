@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Кино Рекомендатель</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>🎬 AI Кино Рекомендатель</h1>
+            <p>Опишите настроение — подберу фильм</p>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+            <div class="message ai-message">
+                <div class="message-content">
+                    Привет! Расскажи, какое у тебя настроение? Я подберу фильм! 🍿
+                </div>
+            </div>
+            {% if user_text %}
+            <div class="message user-message">
+                <div class="message-content">{{ user_text }}</div>
+            </div>
+            {% endif %}
+            {% if recommendation %}
+            <div class="message ai-message">
+                <div class="message-content">{{ recommendation | safe }}</div>
+            </div>
+            {% endif %}
+        </div>
+
+        <form method="POST" class="input-area">
+            <input type="text" name="message" id="message" placeholder="Опишите своё настроение..." value="{{ user_text if not recommendation else '' }}">
+            <button type="submit">➤</button>
+        </form>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        chatBox.scrollTop = chatBox.scrollHeight;
+    </script>
+</body>
+</html>
